@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blink Chat - Download</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:#0b0b12;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;padding:40px 20px;
+    background-image:radial-gradient(circle at 20% 0%,rgba(124,58,237,.35),transparent 50%),radial-gradient(circle at 90% 30%,rgba(34,211,238,.25),transparent 45%)}
+  .logo{width:120px;height:120px;border-radius:28px;box-shadow:0 0 40px rgba(124,58,237,.6),0 0 80px rgba(34,211,238,.25)}
+  h1{margin-top:22px;font-size:32px;letter-spacing:.5px}
+  .tag{margin-top:6px;color:#22d3ee;font-size:16px}
+  .btn{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:16px 34px;border-radius:16px;font-size:18px;font-weight:700;color:#fff;text-decoration:none;background:linear-gradient(135deg,#7c3aed,#22d3ee);box-shadow:0 8px 30px rgba(124,58,237,.45)}
+  .btn svg{width:22px;height:22px}
+  .meta{margin-top:12px;font-size:13px;color:#9aa0b4}
+  .card{width:100%;max-width:420px;margin-top:28px;padding:20px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+  .card h2{font-size:17px;margin-bottom:10px;color:#22d3ee}
+  .card p,.card li{font-size:15px;line-height:1.55;color:#d6d9e6}
+  .card ol{padding-left:20px}
+  .card li{margin-top:6px}
+</style>
+</head>
+<body>
+  <img class="logo" src="blink-chat-logo.png" alt="Blink Chat logo">
+  <h1>Blink Chat</h1>
+  <div class="tag">Chat in a blink</div>
+
+  <a class="btn" id="dl" href="https://ufbmxbelneyayzpbfnyd.supabase.co/storage/v1/object/public/app/app-release.apk">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
+    Download APK
+  </a>
+  <div class="meta" id="ver">For Android phones</div>
+
+  <div class="card">
+    <h2>What's new</h2>
+    <p id="news">Loading...</p>
+  </div>
+
+  <div class="card">
+    <h2>How to install</h2>
+    <ol>
+      <li>Tap Download APK and wait for it to finish.</li>
+      <li>Open the downloaded file.</li>
+      <li>If your phone asks, allow installing from this browser.</li>
+      <li>Tap Install, then open Blink Chat.</li>
+    </ol>
+  </div>
+
+<script>
+  fetch("https://ufbmxbelneyayzpbfnyd.supabase.co/storage/v1/object/public/app/version.json?t=" + Date.now())
+    .then(function(r){return r.json()})
+    .then(function(v){
+      document.getElementById("news").textContent = v.message || "Thanks for testing Blink Chat.";
+      if (v.versionName) document.getElementById("ver").textContent = "Version " + v.versionName + " - For Android phones";
+    })
+    .catch(function(){
+      document.getElementById("news").textContent = "Thanks for testing Blink Chat.";
+    });
+</script>
+</body>
+</html>
