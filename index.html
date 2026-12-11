@@ -28,7 +28,7 @@
 
   <a class="btn" id="dl" href="https://ufbmxbelneyayzpbfnyd.supabase.co/storage/v1/object/public/app/app-release.apk">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
-    Download APK
+    <span id="dltext">Download app</span>
   </a>
   <div class="meta" id="ver">For Android phones</div>
 
@@ -40,7 +40,7 @@
   <div class="card">
     <h2>How to install</h2>
     <ol>
-      <li>Tap Download APK and wait for it to finish.</li>
+      <li>Tap the button above and wait for it to finish.</li>
       <li>Open the downloaded file.</li>
       <li>If your phone asks, allow installing from this browser.</li>
       <li>Tap Install, then open Blink Chat.</li>
@@ -58,5 +58,6 @@
       document.getElementById("news").textContent = "Thanks for testing Blink Chat.";
     });
 </script>
+<script>if(location.search.indexOf("update=1")>-1){document.getElementById("dltext").textContent="Update app";document.title="Blink Chat - Update"}</script>
 </body>
 </html>
